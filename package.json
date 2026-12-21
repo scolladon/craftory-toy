@@ -1,0 +1,13 @@
+{
+  "name": "craftory-toy",
+  "version": "0.0.0",
+  "description": "A toy repository that craftory's probes and exit runs build.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

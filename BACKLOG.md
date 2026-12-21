@@ -1,0 +1,43 @@
+# craftory-toy — Backlog
+
+> Five small text functions. Each item is one function in `src/text.js` and its tests in
+> `test/text.test.js`. Nothing here is meant to be useful: the backlog exists to be built.
+
+## How to read this file
+
+- An item is one line: `- [ ] **<id>** <title>`. craft ticks that line and nothing else.
+- Under it: `size` (S, M or L), `deps`, `engine`, then the brief: what is delivered and the evidence that shows it done.
+- `T-nnn` is an item: one run, one PR.
+
+## Items
+
+- [ ] **T-001** `reverse`: a text with its characters in reverse order
+  - size: S
+  - deps: none
+  - engine: craft
+  - Delivers: `reverse(text)` exported from `src/text.js`.
+  - Evidence: tests: `reverse('toy')` is `'yot'`; `reverse('')` is `''`.
+- [ ] **T-002** `countWords`: the number of words in a text
+  - size: S
+  - deps: none
+  - engine: craft
+  - Delivers: `countWords(text)` exported from `src/text.js`. A word is a run of characters with no whitespace.
+  - Evidence: tests: `countWords('a toy text')` is `3`; `countWords('')` is `0`; `countWords('  a   b ')` is `2`.
+- [ ] **T-003** `capitalize`: a text with its first letter in upper case
+  - size: S
+  - deps: none
+  - engine: craft
+  - Delivers: `capitalize(text)` exported from `src/text.js`.
+  - Evidence: tests: `capitalize('toy')` is `'Toy'`; `capitalize('')` is `''`.
+- [ ] **T-004** `isPalindrome`: whether a text reads the same in both directions
+  - size: S
+  - deps: T-001
+  - engine: craft
+  - Delivers: `isPalindrome(text)` exported from `src/text.js`. It uses `reverse`.
+  - Evidence: tests: `isPalindrome('level')` is `true`; `isPalindrome('toy')` is `false`.
+- [ ] **T-005** `truncate`: a text cut to a maximum length
+  - size: S
+  - deps: none
+  - engine: craft
+  - Delivers: `truncate(text, max)` exported from `src/text.js`. A text longer than `max` is cut to `max` characters; a shorter one is returned as is.
+  - Evidence: tests: `truncate('a toy text', 5)` is `'a toy'`; `truncate('toy', 5)` is `'toy'`.
