@@ -11,7 +11,7 @@
 
 ## Items
 
-- [ ] **T-001** `reverse`: a text with its characters in reverse order
+- [x] **T-001** `reverse`: a text with its characters in reverse order ([design](docs/design/reverse-text.md))
   - size: S
   - deps: none
   - engine: craft
