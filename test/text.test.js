@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { countWords, reverse, shout } from '../src/text.js';
+import { capitalize, countWords, reverse, shout } from '../src/text.js';
 
 describe('shout', () => {
   it('Given a word, When shouted, Then it is upper case and ends with a bang', () => {
@@ -93,5 +93,62 @@ describe('countWords', () => {
 
     // Assert
     assert.equal(result, 3);
+  });
+});
+
+describe('capitalize', () => {
+  it('Given a word, When capitalized, Then its first letter is upper case', () => {
+    // Arrange
+    const sut = capitalize;
+
+    // Act
+    const result = sut('toy');
+
+    // Assert
+    assert.equal(result, 'Toy');
+  });
+
+  it('Given an empty string, When capitalized, Then the result is an empty string', () => {
+    // Arrange
+    const sut = capitalize;
+
+    // Act
+    const result = sut('');
+
+    // Assert
+    assert.equal(result, '');
+  });
+
+  it('Given a multi-word text, When capitalized, Then only the first letter changes', () => {
+    // Arrange
+    const sut = capitalize;
+
+    // Act
+    const result = sut('toy text');
+
+    // Assert
+    assert.equal(result, 'Toy text');
+  });
+
+  it('Given a leading space before a word, When capitalized, Then the first letter after the space is upper case', () => {
+    // Arrange
+    const sut = capitalize;
+
+    // Act
+    const result = sut(' toy');
+
+    // Assert
+    assert.equal(result, ' Toy');
+  });
+
+  it('Given a letter outside the Basic Multilingual Plane first, When capitalized, Then the whole letter is upper cased', () => {
+    // Arrange
+    const sut = capitalize;
+
+    // Act
+    const result = sut('𐐨ther');
+
+    // Assert
+    assert.equal(result, '𐐀ther');
   });
 });
