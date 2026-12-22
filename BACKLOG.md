@@ -23,7 +23,7 @@
   - engine: craft
   - Delivers: `countWords(text)` exported from `src/text.js`. A word is a run of characters with no whitespace.
   - Evidence: tests: `countWords('a toy text')` is `3`; `countWords('')` is `0`; `countWords('  a   b ')` is `2`.
-- [ ] **T-003** `capitalize`: a text with its first letter in upper case
+- [x] **T-003** `capitalize`: a text with its first letter in upper case ([design](docs/design/capitalize-text.md))
   - size: S
   - deps: none
   - engine: craft
