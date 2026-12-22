@@ -17,7 +17,7 @@
   - engine: craft
   - Delivers: `reverse(text)` exported from `src/text.js`.
   - Evidence: tests: `reverse('toy')` is `'yot'`; `reverse('')` is `''`.
-- [ ] **T-002** `countWords`: the number of words in a text
+- [x] **T-002** `countWords`: the number of words in a text ([design](docs/design/count-words.md))
   - size: S
   - deps: none
   - engine: craft
