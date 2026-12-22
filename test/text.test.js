@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { reverse, shout } from '../src/text.js';
+import { countWords, reverse, shout } from '../src/text.js';
 
 describe('shout', () => {
   it('Given a word, When shouted, Then it is upper case and ends with a bang', () => {
@@ -47,5 +47,51 @@ describe('reverse', () => {
 
     // Assert
     assert.equal(result, 'b😀a');
+  });
+});
+
+describe('countWords', () => {
+  it('Given words separated by single spaces, When counted, Then each word is counted', () => {
+    // Arrange
+    const sut = countWords;
+
+    // Act
+    const result = sut('a toy text');
+
+    // Assert
+    assert.equal(result, 3);
+  });
+
+  it('Given an empty string, When counted, Then the result is zero', () => {
+    // Arrange
+    const sut = countWords;
+
+    // Act
+    const result = sut('');
+
+    // Assert
+    assert.equal(result, 0);
+  });
+
+  it('Given extra spaces around and between words, When counted, Then only the words are counted', () => {
+    // Arrange
+    const sut = countWords;
+
+    // Act
+    const result = sut('  a   b ');
+
+    // Assert
+    assert.equal(result, 2);
+  });
+
+  it('Given tabs and newlines between words, When counted, Then each run of non-whitespace is one word', () => {
+    // Arrange
+    const sut = countWords;
+
+    // Act
+    const result = sut('a\tb\nc');
+
+    // Assert
+    assert.equal(result, 3);
   });
 });
