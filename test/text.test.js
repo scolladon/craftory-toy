@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { capitalize, countWords, reverse, shout } from '../src/text.js';
+import { capitalize, countWords, isPalindrome, reverse, shout } from '../src/text.js';
 
 describe('shout', () => {
   it('Given a word, When shouted, Then it is upper case and ends with a bang', () => {
@@ -150,5 +150,62 @@ describe('capitalize', () => {
 
     // Assert
     assert.equal(result, '𐐀ther');
+  });
+});
+
+describe('isPalindrome', () => {
+  it('Given a palindrome word, When checked, Then the result is true', () => {
+    // Arrange
+    const sut = isPalindrome;
+
+    // Act
+    const result = sut('level');
+
+    // Assert
+    assert.equal(result, true);
+  });
+
+  it('Given a word that is not a palindrome, When checked, Then the result is false', () => {
+    // Arrange
+    const sut = isPalindrome;
+
+    // Act
+    const result = sut('toy');
+
+    // Assert
+    assert.equal(result, false);
+  });
+
+  it('Given an empty string, When checked, Then the result is true', () => {
+    // Arrange
+    const sut = isPalindrome;
+
+    // Act
+    const result = sut('');
+
+    // Assert
+    assert.equal(result, true);
+  });
+
+  it('Given a word with a capital letter, When checked, Then the result is false', () => {
+    // Arrange
+    const sut = isPalindrome;
+
+    // Act
+    const result = sut('Level');
+
+    // Assert
+    assert.equal(result, false);
+  });
+
+  it('Given a palindrome with a character outside the Basic Multilingual Plane, When checked, Then the result is true', () => {
+    // Arrange
+    const sut = isPalindrome;
+
+    // Act
+    const result = sut('a😀a');
+
+    // Assert
+    assert.equal(result, true);
   });
 });
