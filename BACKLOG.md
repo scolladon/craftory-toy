@@ -29,7 +29,7 @@
   - engine: craft
   - Delivers: `capitalize(text)` exported from `src/text.js`.
   - Evidence: tests: `capitalize('toy')` is `'Toy'`; `capitalize('')` is `''`.
-- [ ] **T-004** `isPalindrome`: whether a text reads the same in both directions
+- [x] **T-004** `isPalindrome`: whether a text reads the same in both directions ([design](docs/design/is-palindrome.md))
   - size: S
   - deps: T-001
   - engine: craft
