@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { capitalize, countWords, isPalindrome, reverse, shout, truncate } from '../src/text.js';
+import { capitalize, countVowels, countWords, isPalindrome, reverse, shout, truncate } from '../src/text.js';
 
 describe('shout', () => {
   it('Given a word, When shouted, Then it is upper case and ends with a bang', () => {
@@ -264,5 +264,40 @@ describe('truncate', () => {
 
     // Assert
     assert.equal(result, 'a😀');
+  });
+});
+
+describe('countVowels', () => {
+  it('Given a text with vowels and consonants, When counted, Then each vowel is counted', () => {
+    // Arrange
+    const sut = countVowels;
+
+    // Act
+    const result = sut('a toy text');
+
+    // Assert
+    assert.equal(result, 3);
+  });
+
+  it('Given an empty string, When counted, Then the result is zero', () => {
+    // Arrange
+    const sut = countVowels;
+
+    // Act
+    const result = sut('');
+
+    // Assert
+    assert.equal(result, 0);
+  });
+
+  it('Given upper case vowels, When counted, Then each one is counted', () => {
+    // Arrange
+    const sut = countVowels;
+
+    // Act
+    const result = sut('AEIOU');
+
+    // Assert
+    assert.equal(result, 5);
   });
 });
