@@ -41,7 +41,7 @@
   - engine: craft
   - Delivers: `truncate(text, max)` exported from `src/text.js`. A text longer than `max` is cut to `max` characters; a shorter one is returned as is.
   - Evidence: tests: `truncate('a toy text', 5)` is `'a toy'`; `truncate('toy', 5)` is `'toy'`.
-- [ ] **T-006** `countVowels`: the number of vowels in a text
+- [x] **T-006** `countVowels`: the number of vowels in a text ([design](docs/design/count-vowels.md))
   - size: S
   - deps: none
   - engine: craft
