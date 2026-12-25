@@ -1,6 +1,6 @@
 # craftory-toy — Backlog
 
-> Five small text functions. Each item is one function in `src/text.js` and its tests in
+> Six small text functions. Each item is one function in `src/text.js` and its tests in
 > `test/text.test.js`. Nothing here is meant to be useful: the backlog exists to be built.
 
 ## How to read this file
@@ -41,3 +41,9 @@
   - engine: craft
   - Delivers: `truncate(text, max)` exported from `src/text.js`. A text longer than `max` is cut to `max` characters; a shorter one is returned as is.
   - Evidence: tests: `truncate('a toy text', 5)` is `'a toy'`; `truncate('toy', 5)` is `'toy'`.
+- [ ] **T-006** `countVowels`: the number of vowels in a text
+  - size: S
+  - deps: none
+  - engine: craft
+  - Delivers: `countVowels(text)` exported from `src/text.js`. A vowel is one of `a`, `e`, `i`, `o`, `u`, in lower or upper case.
+  - Evidence: tests: `countVowels('a toy text')` is `3`; `countVowels('')` is `0`; `countVowels('AEIOU')` is `5`.

@@ -12,7 +12,7 @@ It holds what a driven build needs, and nothing more:
 | A small backlog | [`BACKLOG.md`](BACKLOG.md) |
 | The craft manifest | [`.claude/workflow.md`](.claude/workflow.md) |
 
-The code is five small text functions. It is not meant to be used.
+The code is six small text functions. It is not meant to be used.
 
 ```bash
 npm test
