@@ -35,7 +35,7 @@
   - engine: craft
   - Delivers: `isPalindrome(text)` exported from `src/text.js`. It uses `reverse`.
   - Evidence: tests: `isPalindrome('level')` is `true`; `isPalindrome('toy')` is `false`.
-- [ ] **T-005** `truncate`: a text cut to a maximum length
+- [x] **T-005** `truncate`: a text cut to a maximum length ([design](docs/design/truncate-text.md))
   - size: S
   - deps: none
   - engine: craft
