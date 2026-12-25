@@ -96,4 +96,4 @@ Gate: `npm test` must pass before the commit.
 - Grapheme-aware counting (`'e\u0301'` counts once because the base letter is `e`). Needs `Intl.Segmenter`. Not in the brief.
 - Runtime guard for non-string input (D3). Pinned above, not tested.
 - Other `BACKLOG.md` items. Separate runs.
-- README and `.claude/workflow.md` edits: not needed for this function.
+- `.claude/workflow.md` edits: not needed for this function. README changes only its function count.
