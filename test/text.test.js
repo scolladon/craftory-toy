@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { capitalize, countWords, isPalindrome, reverse, shout } from '../src/text.js';
+import { capitalize, countWords, isPalindrome, reverse, shout, truncate } from '../src/text.js';
 
 describe('shout', () => {
   it('Given a word, When shouted, Then it is upper case and ends with a bang', () => {
@@ -207,5 +207,62 @@ describe('isPalindrome', () => {
 
     // Assert
     assert.equal(result, true);
+  });
+});
+
+describe('truncate', () => {
+  it('Given a text longer than max, When truncated, Then only the first max characters are kept', () => {
+    // Arrange
+    const sut = truncate;
+
+    // Act
+    const result = sut('a toy text', 5);
+
+    // Assert
+    assert.equal(result, 'a toy');
+  });
+
+  it('Given a text shorter than max, When truncated, Then the text is returned as is', () => {
+    // Arrange
+    const sut = truncate;
+
+    // Act
+    const result = sut('toy', 5);
+
+    // Assert
+    assert.equal(result, 'toy');
+  });
+
+  it('Given an empty string, When truncated, Then the result is an empty string', () => {
+    // Arrange
+    const sut = truncate;
+
+    // Act
+    const result = sut('', 3);
+
+    // Assert
+    assert.equal(result, '');
+  });
+
+  it('Given a character outside the Basic Multilingual Plane at the cut, When truncated, Then the surrogate pair stays whole', () => {
+    // Arrange
+    const sut = truncate;
+
+    // Act
+    const result = sut('a😀', 2);
+
+    // Assert
+    assert.equal(result, 'a😀');
+  });
+
+  it('Given a character outside the Basic Multilingual Plane inside a longer text, When truncated, Then the surrogate pair is kept whole', () => {
+    // Arrange
+    const sut = truncate;
+
+    // Act
+    const result = sut('a😀b', 2);
+
+    // Assert
+    assert.equal(result, 'a😀');
   });
 });
