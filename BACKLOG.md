@@ -1,6 +1,6 @@
 # craftory-toy — Backlog
 
-> Six small text functions. Each item is one function in `src/text.js` and its tests in
+> Seven small text functions. Each item is one function in `src/text.js` and its tests in
 > `test/text.test.js`. Nothing here is meant to be useful: the backlog exists to be built.
 
 ## How to read this file
@@ -47,3 +47,9 @@
   - engine: craft
   - Delivers: `countVowels(text)` exported from `src/text.js`. A vowel is one of `a`, `e`, `i`, `o`, `u`, in lower or upper case.
   - Evidence: tests: `countVowels('a toy text')` is `3`; `countVowels('')` is `0`; `countVowels('AEIOU')` is `5`.
+- [ ] **T-007** `swapCase`: a text with the case of each letter swapped
+  - size: S
+  - deps: none
+  - engine: craft
+  - Delivers: `swapCase(text)` exported from `src/text.js`. An upper case letter becomes lower case, a lower case one becomes upper case, any other character stays.
+  - Evidence: tests: `swapCase('Toy 1')` is `'tOY 1'`; `swapCase('')` is `''`.
