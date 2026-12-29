@@ -1,6 +1,6 @@
 # craftory-toy — Backlog
 
-> Seven small text functions. Each item is one function in `src/text.js` and its tests in
+> Eight small text functions. Each item is one function in `src/text.js` and its tests in
 > `test/text.test.js`. Nothing here is meant to be useful: the backlog exists to be built.
 
 ## How to read this file
@@ -53,3 +53,10 @@
   - engine: craft
   - Delivers: `swapCase(text)` exported from `src/text.js`. An upper case letter becomes lower case, a lower case one becomes upper case, any other character stays.
   - Evidence: tests: `swapCase('Toy 1')` is `'tOY 1'`; `swapCase('')` is `''`.
+- [ ] **T-008** `slugify`: a text in lower case, its words joined by one separator
+  - size: S
+  - deps: none
+  - engine: craft
+  - Delivers: `slugify(text)` exported from `src/text.js`. The words of the text, in lower case, joined by the separator. A word is a run of characters with no whitespace.
+  - Open: the separator is a hyphen, an underscore or a dot. It is the owner's choice: ask the owner before the design, with one question, and never choose it for them.
+  - Evidence: tests, with `-` for the chosen separator: `slugify('A Toy Text')` is `'a-toy-text'`; `slugify('')` is `''`.
